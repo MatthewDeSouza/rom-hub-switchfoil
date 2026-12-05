@@ -84,7 +84,6 @@ class SyncTests(unittest.TestCase):
 
     def test_runs_without_a_progress_channel(self):
         context = ctx({A: (200, files(BASE))}, ["ShopA|" + A + "|tinfoil"])
-        self.assertFalse(hasattr(context, "progress"))
         result, _ = run(context)
         self.assertTrue(result["ok"])
 

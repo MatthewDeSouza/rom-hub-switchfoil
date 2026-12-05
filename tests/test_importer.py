@@ -95,7 +95,7 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual(manifest.slug, "switchfoil")
         self.assertEqual(manifest.network, ["raw.githubusercontent.com"])
         self.assertTrue(manifest.network_from_env)
-        self.assertEqual(set(manifest.capabilities), {"search", "importer"})
+        self.assertEqual(set(manifest.capabilities), {"search", "importer", "sync"})
         policy = network_policy(
             manifest,
             {"ROM_HUB_NETWORK_SWITCHFOIL": "shop.your-server.example,http://192.168.1.12:8465"},

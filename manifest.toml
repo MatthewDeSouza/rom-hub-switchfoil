@@ -1,13 +1,14 @@
 [plugin]
 slug        = "switchfoil"
 name        = "Tinfoil / CyberFoil Shops"
-version     = "0.1.0"
+version     = "0.1.1"
 rpp_version = "1"
 license     = "MIT"
 
 [capabilities]
 search   = "switchfoil.search:Search"
 importer = "switchfoil.importer:Importer"
+sync     = "switchfoil.sync:Sync"
 
 # The only declared host is the one titledb's versions.json is read from.
 # Shops are configured by the operator and granted through

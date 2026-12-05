@@ -59,29 +59,10 @@ same information at the end.
 
 ## What rom-hub needs
 
-The manifest parser rejects an unknown capability, so `manifest.toml` does
-not declare `sync` yet. Declaring it now would stop the plugin installing.
-
-1. **A `sync` capability.** Add `sync` to `KNOWN_CAPABILITIES` in
-   `manifest.py`, and a `sync` method to the runner that loads the
-   entrypoint and returns `instance.sync()`. A plugin declares it as
-   `sync = "switchfoil.sync:Sync"`.
-2. **A `progress` host method.** Plugins already send `call` frames for
-   `http.get` and `http.post`, so progress needs no new frame kind. The SDK
-   gains `ctx.progress(done, total, message)`, which sends a `call` with
-   method `progress` and params `{"done", "total", "message"}`. The host
-   answers it in `_serve_plugin_call` with an empty result and passes it to
-   a callback the caller supplied, or drops it when there is none. It is
-   not a network request, so the network policy does not apply. The host
-   caps the message length and checks that the counts are integers.
-3. **An entry point for callers.** A Python API such as
-   `sync_plugin(slug, on_progress=None)`, and a CLI command such as
-   `rom-hub plugin sync <slug>` that prints each progress event as one JSON
-   line and the result last. ROMarr runs rom-hub through both today.
-
-A sync reads more than one index, so the call needs a longer deadline than
-a search. Resetting the watchdog on each progress call is one way to give a
-long sync time without letting a stalled one hang.
+This plugin declares the sync capability as
+`sync = "switchfoil.sync:Sync"`. It requires a ROM Hub build with
+[brokered plugin sync support](https://github.com/BlizzHacker/rom-hub/pull/73).
+Older hosts should keep using v0.1.0.
 
 ## What ROMarr needs
 
@@ -94,14 +75,9 @@ long sync time without letting a stalled one hang.
    of the per-source result with each error. A **Sync now** button runs the
    same job without saving.
 
-## When the host supports it
+## Verify a sync
 
-Declare the capability in `manifest.toml`, bump the plugin version, and
-tag the release:
+Run the following with a configured source and a compatible host, or use
+**Sync now** in the ROMarr plugin dashboard.
 
-```toml
-[capabilities]
-search   = "switchfoil.search:Search"
-importer = "switchfoil.importer:Importer"
-sync     = "switchfoil.sync:Sync"
-```
+    rom-hub plugin sync switchfoil
