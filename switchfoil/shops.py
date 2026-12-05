@@ -11,6 +11,7 @@ credentials.
 
 import json
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 from urllib.parse import unquote
 
@@ -78,6 +79,13 @@ class _Walk:
     seen_urls: set[str]
     seen_indexes: set[str]
     skipped: int = 0
+    #: Called with the index URL and the entry count so far, once per index
+    #: read. A sync reports progress through it.
+    on_index: Callable[[str, int], None] | None = None
+
+    def index_read(self, url: str) -> None:
+        if self.on_index is not None:
+            self.on_index(strip_userinfo(url), len(self.entries))
 
 
 def join_url(base: str, path: str) -> str:
@@ -297,6 +305,7 @@ def _walk_tinfoil(http, walk: _Walk, url: str, data, depth: int) -> None:
     for key in ("files", "paths"):
         if key in data:
             _add_files(walk, base, data[key])
+    walk.index_read(url)
     directories = data.get("directories")
     if not isinstance(directories, list):
         return
@@ -340,17 +349,23 @@ def _read_sections(http, walk: _Walk) -> SourceError | None:
         if found and (
             _add_sections(walk, walk.source.url, data["sections"]) or not data["sections"]
         ):
+            walk.index_read(url)
             return None
         last = SourceError(f"{walk.source.name}: {url} has no sections")
     return last or SourceError(f"{walk.source.name}: neither sections path exists")
 
 
-def read_source(http, source: Source) -> tuple[list[Entry], int]:
+def read_source(
+    http, source: Source, on_index: Callable[[str, int], None] | None = None
+) -> tuple[list[Entry], int]:
     """Every Switch file a source lists, and how many items were skipped.
+
+    `on_index` is called after each index is read, with its URL without
+    credentials and the number of entries found so far.
 
     Raises SourceError when the source cannot be read at all.
     """
-    walk = _Walk(source, [], set(), {source.url})
+    walk = _Walk(source, [], set(), {source.url}, on_index=on_index)
     if source.protocol != "tinfoil":
         failure = _read_sections(http, walk)
         if failure is None:

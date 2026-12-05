@@ -145,6 +145,17 @@ Home|https://dl-user:pass@shop.your-server.example||0123ABCD...
 
 Plain HTTP requests are not checked, and nothing is needed there.
 
+## Syncing a shop
+
+A shop lists ROMarr as a device once the plugin has read its index. Today
+that happens on the first search, so run a search from the plugin's
+**Try it** box after saving the sources to make the device appear.
+
+`switchfoil/sync.py` reads every source's index on its own, with progress,
+so that saving the sources can sync them at once. rom-hub does not support
+a `sync` capability yet, so the manifest does not declare it. What rom-hub
+and ROMarr need before it can run is in [docs/SYNC.md](docs/SYNC.md).
+
 ## Unsupported
 
 - Binary `TINFOIL` indexes, whether zstd-compressed, zlib-compressed or
