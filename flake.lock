@@ -19,17 +19,17 @@
     "rom-hub": {
       "flake": false,
       "locked": {
-        "lastModified": 1795531838,
-        "narHash": "sha256-srEcH6Q6fEQ4IXjH9d3wGcakfpDyytGPeviPZ7D0BuA=",
+        "lastModified": 1796481435,
+        "narHash": "sha256-hYcOWALDw2zs4B18LuBi88vuZ6OwPMfzQnDm8BRh3BQ=",
         "owner": "BlizzHacker",
         "repo": "rom-hub",
-        "rev": "3f5180aa336b0c192b86877ea6f3dc59a8075631",
+        "rev": "4923837163ac0ec948701e6759cfc93781a89362",
         "type": "github"
       },
       "original": {
         "owner": "BlizzHacker",
         "repo": "rom-hub",
-        "rev": "3f5180aa336b0c192b86877ea6f3dc59a8075631",
+        "rev": "4923837163ac0ec948701e6759cfc93781a89362",
         "type": "github"
       }
     },
